@@ -1,0 +1,6 @@
+# Educators review everything merged into main.
+# Replace the placeholder handle(s) with your educator GitHub usernames.
+* @PMW-EDUCATOR-HANDLE
+
+# Route engine-boundary changes to a senior educator specifically.
+/engine-client/ @PMW-EDUCATOR-HANDLE

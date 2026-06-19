@@ -1,0 +1,23 @@
+{
+  "title": "The Pavilion of Remembered Light",
+  "place": "A composite heritage pavilion (sample reconstruction)",
+  "plyUrl": "samples/heritage_pavilion.ply",
+  "bar": "UNI",
+  "theme": {
+    "accent": "#d8a657",
+    "ink": "#0b0f14",
+    "teal": "#1f6f6b",
+    "paper": "#f4efe6"
+  },
+  "hotspots": [
+    { "id": "dome", "chapter": "dome", "title": "The Dome", "pos": [0, 5.0, 0], "body": "The crowning dome — where light pools at dusk." },
+    { "id": "minaret", "chapter": "minaret", "title": "North-East Minaret", "pos": [3.6, 3.5, 3.6], "body": "One of four corner minarets framing the courtyard." },
+    { "id": "court", "chapter": "court", "title": "The Courtyard", "pos": [0, 0.2, 4.5], "body": "The gathering floor — worn smooth by generations of footsteps." }
+  ],
+  "story": [
+    { "id": "dome", "heading": "A roof made of light", "body": "Preserved as a walkable memory, the pavilion's dome is the first thing visitors look up to. Its curve was captured from dozens of overlapping angles so the reconstruction holds together overhead — the hardest place for footage to reach." },
+    { "id": "minaret", "heading": "Four corners, four guardians", "body": "The minarets give the structure its silhouette. In capture, tall thin features like these need extra orbits or they dissolve into splat noise — a useful lesson for every team." },
+    { "id": "court", "heading": "Where people gathered", "body": "Heritage is not only stone. The courtyard is where the human story lived: markets, prayer, play. A good .PMW lets a visitor stand here and feel that." }
+  ],
+  "audio": { "ambience": "courtyard-pad", "enabled": true }
+}

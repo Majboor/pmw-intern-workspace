@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PreserveMy.World — .PMW Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="mark"></div>
+      <h1>PreserveMy.World</h1>
+      <span id="title-chip" class="tag">loading…</span>
+      <span id="engine-mode" class="mode mock">engine: mock</span>
+    </header>
+
+    <div class="stage">
+      <canvas id="view"></canvas>
+      <div id="hotspot-layer"></div>
+      <div id="loading">Loading the world…</div>
+      <div class="controls">
+        <button id="btn-orbit">⏸ Pause orbit</button>
+        <button id="btn-audio">🔊 Ambience: off</button>
+        <label>Point size
+          <input id="pt-size" type="range" min="0.01" max="0.12" step="0.005" value="0.045" />
+        </label>
+      </div>
+    </div>
+
+    <aside id="story"></aside>
+
+    <footer>
+      <span class="meta" id="cloud-meta">— points</span>
+      <span id="publish-status">Ready.</span>
+      <button class="cta" id="btn-publish">Wrap &amp; Publish .PMW</button>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { Viewer } from "./src/components/viewer/viewer.js";
+    import { Hotspots } from "./src/components/hotspots/hotspots.js";
+    import { StoryPanel } from "./src/components/story-panel/story-panel.js";
+    import { AudioLayer } from "./src/components/audio-layer/audio-layer.js";
+    import { BrandingTheme } from "./src/components/branding-theme/branding-theme.js";
+    import { Publish } from "./src/components/publish/publish.js";
+    import { PMWWrapper } from "./src/pmw-wrapper/wrapper.js";
+
+    const exp = await (await fetch("experience.json")).json();
+    document.getElementById("title-chip").textContent = exp.title;
+
+    const viewer = new Viewer(document.getElementById("view"), {
+      onReady: ({ count, hasColor }) => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("cloud-meta").textContent =
+          `${count.toLocaleString()} points · ${hasColor ? "coloured" : "geometry-only"} · ${exp.place}`;
+        wrapper.setPointCount(count);
+      },
+    });
+
+    const theme = new BrandingTheme(document.documentElement, viewer);
+    theme.apply(exp.theme);
+
+    const story = new StoryPanel(document.getElementById("story"));
+    story.render(exp.story);
+
+    const hotspots = new Hotspots(
+      document.getElementById("hotspot-layer"),
+      viewer,
+      (spot) => story.focus(spot)
+    );
+    hotspots.set(exp.hotspots);
+
+    const audio = new AudioLayer();
+    const wrapper = new PMWWrapper(exp);
+
+    // engine mode badge
+    const modeEl = document.getElementById("engine-mode");
+    modeEl.textContent = `engine: ${wrapper.mode()}`;
+    modeEl.classList.toggle("mock", wrapper.mode() === "mock");
+
+    await viewer.load(exp.plyUrl);
+
+    // controls
+    const orbitBtn = document.getElementById("btn-orbit");
+    let orbiting = true;
+    orbitBtn.onclick = () => {
+      orbiting = !orbiting;
+      viewer.setAutoOrbit(orbiting);
+      orbitBtn.textContent = orbiting ? "⏸ Pause orbit" : "▶ Resume orbit";
+    };
+    const audioBtn = document.getElementById("btn-audio");
+    audioBtn.onclick = () => {
+      const on = audio.toggle();
+      audioBtn.textContent = on ? "🔊 Ambience: on" : "🔊 Ambience: off";
+    };
+    document.getElementById("pt-size").oninput = (e) =>
+      viewer.setPointSize(parseFloat(e.target.value));
+
+    new Publish(
+      document.getElementById("btn-publish"),
+      document.getElementById("publish-status")
+    ).attach(() => wrapper.build());
+  </script>
+</body>
+</html>

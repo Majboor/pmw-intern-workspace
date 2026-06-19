@@ -1,0 +1,12 @@
+{
+  "name": "pmw-intern-workspace",
+  "version": "1.0.0",
+  "description": "PreserveMy.World .PMW showcase — intern workspace (no secrets).",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8099",
+    "lint": "node tools/lint.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "license": "MIT"
+}
